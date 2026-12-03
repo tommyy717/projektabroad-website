@@ -145,6 +145,33 @@
     /* ── Divider ── */
     .cyan-line { width: 48px; height: 3px; background: #1FB6CF; display: block; margin-bottom: 1.25rem; }
 
+
+    /* ── Svařování ── */
+    .weld-section { background:#F5F5F3; color:#111111; padding:5rem 2rem; }
+    .weld-table { width:100%; border-collapse:collapse; background:#FFFFFF; border-top:3px solid #1FB6CF; }
+    .weld-table th { text-align:left; font-size:0.75rem; font-weight:500; color:#555B60; padding:0.9rem 1.25rem; border-bottom:1px solid #D9D9D9; }
+    .weld-table td { padding:1.15rem 1.25rem; border-bottom:1px solid #E6E6E4; font-size:0.9375rem; line-height:1.5; vertical-align:top; color:#333; }
+    .weld-table tr:last-child td { border-bottom:none; }
+    .weld-table td.weld-name { font-weight:700; color:#111111; white-space:nowrap; }
+    .weld-table td.weld-name span { display:block; font-weight:400; font-size:0.8125rem; color:#555B60; margin-top:0.15rem; white-space:normal; }
+    .weld-iso { display:inline-block; font-weight:700; font-size:0.875rem; color:#0E7F93; background:#E3F5F8; border-radius:999px; padding:0.2rem 0.7rem; white-space:nowrap; }
+    .weld-note { font-size:0.8125rem; color:#555B60; margin-top:1rem; line-height:1.6; }
+    .weld-photos { display:grid; grid-template-columns:repeat(4, 1fr); gap:1rem; margin-top:3.5rem; }
+    .weld-photos figure { margin:0; }
+    .weld-photos .ph { aspect-ratio:4/5; overflow:hidden; background:#D9D9D9; }
+    .weld-photos img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.5s cubic-bezier(0.4,0,0.2,1); }
+    .weld-photos figure:hover img { transform:scale(1.04); }
+    .weld-photos figcaption { font-size:0.8125rem; color:#555B60; margin-top:0.6rem; line-height:1.4; }
+    @media (max-width: 900px) {
+      .weld-section { padding:3rem 1.25rem !important; }
+      .weld-photos { grid-template-columns:repeat(2, 1fr); }
+      .weld-table thead { display:none; }
+      .weld-table, .weld-table tbody, .weld-table tr, .weld-table td { display:block; width:100%; }
+      .weld-table tr { border-bottom:1px solid #D9D9D9; padding:0.75rem 0; }
+      .weld-table td { border:none; padding:0.3rem 1.25rem; }
+      .weld-table td.weld-name { white-space:normal; font-size:1.05rem; }
+    }
+
     /* ── Section ── */
     .section-light { background: #F5F5F3; color: #111111; }
     .section-light .sub-label { color: #555; }
@@ -253,7 +280,8 @@
     </a>
     <div style="display:flex; align-items:center; gap:2.5rem;" class="nav-desktop-links">
       <a href="#o-nas" class="nav-link" data-i18n="nav.about">O nás</a>
-      <a href="#referencie" class="nav-link" data-i18n="nav.refs">Reference</a>
+      <a href="#svarovani" class="nav-link" data-i18n="nav.weld">Svařování</a>
+      <a href="#referencie" class="nav-link" data-i18n="nav.refs">Naše práce</a>
       <a href="#kontakt" class="nav-link" data-i18n="nav.contact">Kontakt</a>
       <!-- Language switcher -->
       <div style="display:flex; align-items:center; gap:0; border-left:1px solid #333; padding-left:1.5rem;">
@@ -281,6 +309,7 @@
   <!-- Mobile nav -->
   <div class="mobile-nav" id="mobile-nav">
     <a href="#o-nas" data-i18n="nav.about" onclick="closeMobileNav()">O nás</a>
+    <a href="#svarovani" data-i18n="nav.weld" onclick="closeMobileNav()">Svařování</a>
     <a href="#referencie" data-i18n="nav.refs" onclick="closeMobileNav()">Reference</a>
     <a href="#kontakt" data-i18n="nav.contact" onclick="closeMobileNav()">Kontakt</a>
   </div>
@@ -481,7 +510,7 @@
       </div>
       <div style="display:flex; gap:1rem; flex-wrap:wrap;">
         <a href="#kontakt" class="btn-primary" data-i18n="about.btn.contact">Kontaktovat</a>
-        <a href="#referencie" class="btn-outline" data-i18n="nav.refs">Reference</a>
+        <a href="#referencie" class="btn-outline" data-i18n="nav.refs">Naše práce</a>
       </div>
     </div>
 
@@ -539,55 +568,60 @@
   </div>
 </section>
 
-<!-- ════════════════════════════ PROJEKTY ════════════════════════════ -->
-<section class="projects-section" style="background:#F5F5F3; padding:5rem 2rem;">
+<!-- ════════════════════════════ SVAŘOVÁNÍ ════════════════════════════ -->
+<section id="svarovani" class="weld-section">
   <div style="max-width:1200px; margin:0 auto;">
     <span class="cyan-line"></span>
-    <h2 style="font-size:2.25rem; font-weight:900; letter-spacing:-0.03em; color:#111111; margin-bottom:0.75rem;" data-i18n="projects.heading">Projekty, na kterých jsme se podíleli</h2>
-    <p style="color:#555; font-size:0.9375rem; line-height:1.7; max-width:620px; margin-bottom:3rem;" data-i18n="projects.sub">V průběhu let byly naše týmy součástí průmyslových projektů realizovaných pro etablované společnosti napříč Evropou. Níže uvádíme vybrané z nich.</p>
+    <h2 style="font-size:2.25rem; font-weight:900; letter-spacing:-0.03em; color:#111111; margin-bottom:0.75rem;" data-i18n="weld.heading">Svařování, které ovládáme</h2>
+    <p style="color:#555; font-size:0.9375rem; line-height:1.7; max-width:620px; margin-bottom:2.5rem;" data-i18n="weld.sub">Naši svářeči mají platné zkoušky podle EN ISO 9606-1. Svařujeme černou ocel i nerez, na dílně i přímo na stavbě.</p>
 
-    <div class="projects-grid" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:1.5rem;">
+    <table class="weld-table">
+      <thead>
+        <tr>
+          <th data-i18n="weld.th.method">Metoda</th>
+          <th data-i18n="weld.th.iso">ISO 4063</th>
+          <th data-i18n="weld.th.mat">Materiál</th>
+          <th data-i18n="weld.th.use">Kde ji používáme</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr>
+            <td class="weld-name" data-i18n="weld.tig">TIG<span>wolframová elektroda v ochranném plynu</span></td>
+            <td><span class="weld-iso">141</span></td>
+            <td data-i18n="weld.tig.mat">Nerez, černá ocel</td>
+            <td data-i18n="weld.tig.use">Potrubí, příruby, kořenové vrstvy, tenkostěnné díly</td>
+          </tr>
+          <tr>
+            <td class="weld-name" data-i18n="weld.orb">Orbitální TIG<span>automatické svařování trubek</span></td>
+            <td><span class="weld-iso">141</span></td>
+            <td data-i18n="weld.orb.mat">Nerez</td>
+            <td data-i18n="weld.orb.use">Hygienické potrubí pro potravinářství a farmacii</td>
+          </tr>
+          <tr>
+            <td class="weld-name" data-i18n="weld.mag">MAG<span>plný a plněný drát</span></td>
+            <td><span class="weld-iso">135 · 136</span></td>
+            <td data-i18n="weld.mag.mat">Černá ocel</td>
+            <td data-i18n="weld.mag.use">Ocelové konstrukce, silnostěnné díly, výplňové vrstvy</td>
+          </tr>
+          <tr>
+            <td class="weld-name" data-i18n="weld.mma">Obalená elektroda<span>ruční svařování</span></td>
+            <td><span class="weld-iso">111</span></td>
+            <td data-i18n="weld.mma.mat">Černá ocel</td>
+            <td data-i18n="weld.mma.use">Montáž na stavbě, opravy, práce venku a ve výšce</td>
+          </tr>
+      </tbody>
+    </table>
+    <p class="weld-note" data-i18n="weld.note">Certifikáty svářečů doložíme ke každé nabídce.</p>
 
-      <!-- Bosch -->
-      <div style="position:relative; overflow:hidden; height:220px; cursor:default;" onmouseover="this.querySelector('img').style.transform='scale(1.05)'" onmouseout="this.querySelector('img').style.transform='scale(1)'">
-        <img src="website_pics/ref/1ref.jpeg" alt="Robert Bosch" style="width:100%; height:100%; object-fit:cover; object-position:center; display:block; transition:transform 0.5s cubic-bezier(0.4,0,0.2,1);" />
-        <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.3) 55%, transparent 100%);"></div>
-        <div style="position:absolute; bottom:0; left:0; right:0; padding:1.5rem;">
-          <p style="font-size:0.65rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#1FB6CF; margin-bottom:0.3rem;">Reutlingen, Německo</p>
-          <h3 style="font-size:1.25rem; font-weight:900; color:#F7FFFF; letter-spacing:-0.02em;">Robert Bosch GmbH</h3>
-        </div>
-      </div>
-
-      <!-- VDM Metals -->
-      <div style="position:relative; overflow:hidden; height:220px; cursor:default;" onmouseover="this.querySelector('img').style.transform='scale(1.05)'" onmouseout="this.querySelector('img').style.transform='scale(1)'">
-        <img src="website_pics/ref/2ref.jpg" alt="VDM Metals" style="width:100%; height:100%; object-fit:cover; object-position:center; display:block; transition:transform 0.5s cubic-bezier(0.4,0,0.2,1);" />
-        <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.3) 55%, transparent 100%);"></div>
-        <div style="position:absolute; bottom:0; left:0; right:0; padding:1.5rem;">
-          <p style="font-size:0.65rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#1FB6CF; margin-bottom:0.3rem;">Unna, Německo</p>
-          <h3 style="font-size:1.25rem; font-weight:900; color:#F7FFFF; letter-spacing:-0.02em;">VDM Metals GmbH</h3>
-        </div>
-      </div>
-
-      <!-- Energietechnik Essen -->
-      <div style="position:relative; overflow:hidden; height:220px; cursor:default;" onmouseover="this.querySelector('img').style.transform='scale(1.05)'" onmouseout="this.querySelector('img').style.transform='scale(1)'">
-        <img src="website_pics/ref/3ref.png" alt="Energietechnik Essen" style="width:100%; height:100%; object-fit:cover; object-position:center; display:block; transition:transform 0.5s cubic-bezier(0.4,0,0.2,1);" />
-        <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.3) 55%, transparent 100%);"></div>
-        <div style="position:absolute; bottom:0; left:0; right:0; padding:1.5rem;">
-          <p style="font-size:0.65rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#1FB6CF; margin-bottom:0.3rem;">Essen, Německo</p>
-          <h3 style="font-size:1.25rem; font-weight:900; color:#F7FFFF; letter-spacing:-0.02em;">Energietechnik Essen GmbH</h3>
-        </div>
-      </div>
-
-      <!-- SPIE Wiegel -->
-      <div style="position:relative; overflow:hidden; height:220px; cursor:default;" onmouseover="this.querySelector('img').style.transform='scale(1.05)'" onmouseout="this.querySelector('img').style.transform='scale(1)'">
-        <img src="website_pics/ref/4ref.png" alt="SPIE Wiegel" style="width:100%; height:100%; object-fit:cover; object-position:center; display:block; transition:transform 0.5s cubic-bezier(0.4,0,0.2,1);" />
-        <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.3) 55%, transparent 100%);"></div>
-        <div style="position:absolute; bottom:0; left:0; right:0; padding:1.5rem;">
-          <p style="font-size:0.65rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#1FB6CF; margin-bottom:0.3rem;">Kulmbach, Německo</p>
-          <h3 style="font-size:1.25rem; font-weight:900; color:#F7FFFF; letter-spacing:-0.02em;">SPIE Wiegel GmbH</h3>
-        </div>
-      </div>
-
+    <div class="weld-photos">
+      <figure><div class="ph"><img src="website_pics/svarovani/tig-nerez-koutovy.jpg" alt="TIG, nerez, koutový svar" loading="lazy" /></div><figcaption data-i18n="ph.1">TIG, nerez, koutový svar</figcaption></figure>
+      <figure><div class="ph"><img src="website_pics/svarovani/orbital-hlavy.jpg" alt="Orbitální svařování potrubí" loading="lazy" /></div><figcaption data-i18n="ph.2">Orbitální svařování potrubí</figcaption></figure>
+      <figure><div class="ph"><img src="website_pics/svarovani/tig-cerna-ocel.jpg" alt="TIG, černá ocel, příruba" loading="lazy" /></div><figcaption data-i18n="ph.3">TIG, černá ocel, příruba</figcaption></figure>
+      <figure><div class="ph"><img src="website_pics/svarovani/nerez-potrubi.jpg" alt="Nerezové potrubí" loading="lazy" /></div><figcaption data-i18n="ph.4">Nerezové potrubí</figcaption></figure>
+      <figure><div class="ph"><img src="website_pics/svarovani/koren-priruba.jpg" alt="Kořen svaru u příruby" loading="lazy" /></div><figcaption data-i18n="ph.5">Kořen svaru u příruby</figcaption></figure>
+      <figure><div class="ph"><img src="website_pics/svarovani/mag-vicevrstvy.jpg" alt="MAG, vícevrstvý svar" loading="lazy" /></div><figcaption data-i18n="ph.6">MAG, vícevrstvý svar</figcaption></figure>
+      <figure><div class="ph"><img src="website_pics/svarovani/tig-nerez-trubka.jpg" alt="TIG, nerezová trubka" loading="lazy" /></div><figcaption data-i18n="ph.7">TIG, nerezová trubka</figcaption></figure>
+      <figure><div class="ph"><img src="website_pics/svarovani/elektroda-svisly.jpg" alt="Svislý svar na potrubí" loading="lazy" /></div><figcaption data-i18n="ph.8">Svislý svar na potrubí</figcaption></figure>
     </div>
   </div>
 </section>
@@ -676,6 +710,36 @@
         <div class="img-overlay"></div>
       </div>
 
+      <div class="ref-card-img">
+        <img src="website_pics/svarovani/strojovna.jpg" alt="Potrubí ve strojovně" loading="lazy" />
+        <div class="img-overlay"></div>
+      </div>
+
+      <div class="ref-card-img">
+        <img src="website_pics/svarovani/plynove-rady.jpg" alt="Montáž potrubních řad" loading="lazy" />
+        <div class="img-overlay"></div>
+      </div>
+
+      <div class="ref-card-img">
+        <img src="website_pics/svarovani/kotel-trubky.jpg" alt="Trubkový systém kotle" loading="lazy" />
+        <div class="img-overlay"></div>
+      </div>
+
+      <div class="ref-card-img">
+        <img src="website_pics/svarovani/nerez-segmenty.jpg" alt="Nerezové potrubní segmenty" loading="lazy" />
+        <div class="img-overlay"></div>
+      </div>
+
+      <div class="ref-card-img">
+        <img src="website_pics/svarovani/trubkovnice.jpg" alt="Trubkovnice" loading="lazy" />
+        <div class="img-overlay"></div>
+      </div>
+
+      <div class="ref-card-img">
+        <img src="website_pics/svarovani/segmenty-bedna.jpg" alt="Hotové segmenty s přírubami" loading="lazy" />
+        <div class="img-overlay"></div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -699,7 +763,8 @@
         <h4 style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.14em; color:#1FB6CF; font-weight:700; margin-bottom:1rem;" data-i18n="footer.nav.heading">Navigace</h4>
         <ul style="list-style:none; display:flex; flex-direction:column; gap:0.6rem;">
           <li><a href="#o-nas" style="font-size:0.875rem; color:#D9D9D9; text-decoration:none; transition:color 0.18s;" onmouseover="this.style.color='#1FB6CF'" onmouseout="this.style.color='#D9D9D9'" data-i18n="nav.about">O nás</a></li>
-          <li><a href="#referencie" style="font-size:0.875rem; color:#D9D9D9; text-decoration:none; transition:color 0.18s;" onmouseover="this.style.color='#1FB6CF'" onmouseout="this.style.color='#D9D9D9'" data-i18n="nav.refs">Reference</a></li>
+          <li><a href="#svarovani" style="font-size:0.875rem; color:#D9D9D9; text-decoration:none; transition:color 0.18s;" onmouseover="this.style.color='#1FB6CF'" onmouseout="this.style.color='#D9D9D9'" data-i18n="nav.weld">Svařování</a></li>
+          <li><a href="#referencie" style="font-size:0.875rem; color:#D9D9D9; text-decoration:none; transition:color 0.18s;" onmouseover="this.style.color='#1FB6CF'" onmouseout="this.style.color='#D9D9D9'" data-i18n="nav.refs">Naše práce</a></li>
           <li><a href="#kontakt" style="font-size:0.875rem; color:#D9D9D9; text-decoration:none; transition:color 0.18s;" onmouseover="this.style.color='#1FB6CF'" onmouseout="this.style.color='#D9D9D9'" data-i18n="nav.contact">Kontakt</a></li>
         </ul>
       </div>
@@ -755,7 +820,35 @@
   const translations = {
     cs: {
       'nav.about': 'O nás',
-      'nav.refs': 'Reference',
+      'nav.refs': 'Naše práce',
+      'nav.weld': 'Svařování',
+      'weld.heading': 'Svařování, které ovládáme',
+      'weld.sub': 'Naši svářeči mají platné zkoušky podle EN ISO 9606-1. Svařujeme černou ocel i nerez, na dílně i přímo na stavbě.',
+      'weld.th.method': 'Metoda',
+      'weld.th.iso': 'ISO 4063',
+      'weld.th.mat': 'Materiál',
+      'weld.th.use': 'Kde ji používáme',
+      'weld.tig': 'TIG<span>wolframová elektroda v ochranném plynu</span>',
+      'weld.tig.mat': 'Nerez, černá ocel',
+      'weld.tig.use': 'Potrubí, příruby, kořenové vrstvy, tenkostěnné díly',
+      'weld.orb': 'Orbitální TIG<span>automatické svařování trubek</span>',
+      'weld.orb.mat': 'Nerez',
+      'weld.orb.use': 'Hygienické potrubí pro potravinářství a farmacii',
+      'weld.mag': 'MAG<span>plný a plněný drát</span>',
+      'weld.mag.mat': 'Černá ocel',
+      'weld.mag.use': 'Ocelové konstrukce, silnostěnné díly, výplňové vrstvy',
+      'weld.mma': 'Obalená elektroda<span>ruční svařování</span>',
+      'weld.mma.mat': 'Černá ocel',
+      'weld.mma.use': 'Montáž na stavbě, opravy, práce venku a ve výšce',
+      'weld.note': 'Certifikáty svářečů doložíme ke každé nabídce.',
+      'ph.1': 'TIG, nerez, koutový svar',
+      'ph.2': 'Orbitální svařování potrubí',
+      'ph.3': 'TIG, černá ocel, příruba',
+      'ph.4': 'Nerezové potrubí',
+      'ph.5': 'Kořen svaru u příruby',
+      'ph.6': 'MAG, vícevrstvý svar',
+      'ph.7': 'TIG, nerezová trubka',
+      'ph.8': 'Svislý svar na potrubí',
       'nav.contact': 'Kontakt',
       'hero.subtitle': 'Průmyslový subdodavatel · Evropa',
       'hero.h1': 'Profesionalita&nbsp;•&nbsp;Důvěra',
@@ -788,8 +881,6 @@
       'services.weld.text': 'Provádějí je kvalifikovaní svářeči různými metodami včetně orbitálního svařování. Vše dle norem EN a ISO — s doloženou kvalifikací.',
       'services.assembly.title': 'Montážní práce',
       'services.assembly.text': 'Kompletní montáž průmyslových zařízení, ocelových konstrukcí a technologických celků. Pracujeme přesně dle projektové dokumentace a dbáme na každý detail — od přípravy až po finální zprovoznění.',
-      'projects.heading': 'Projekty, na kterých jsme se podíleli',
-      'projects.sub': 'V průběhu let byly naše týmy součástí průmyslových projektů realizovaných pro etablované společnosti napříč Evropou. Níže uvádíme vybrané z nich.',
       'refs.heading': 'Reference',
       'footer.tagline': 'Projekt Abroad s.r.o. — spolehlivý partner pro průmyslové subdodávky napříč celou Evropou od roku 2010.',
       'footer.nav.heading': 'Navigace',
@@ -807,7 +898,35 @@
     },
     en: {
       'nav.about': 'About Us',
-      'nav.refs': 'References',
+      'nav.refs': 'Our work',
+      'nav.weld': 'Welding',
+      'weld.heading': 'Welding processes we master',
+      'weld.sub': 'Our welders hold valid qualifications to EN ISO 9606-1. We weld carbon and stainless steel, in the workshop and on site.',
+      'weld.th.method': 'Process',
+      'weld.th.iso': 'ISO 4063',
+      'weld.th.mat': 'Material',
+      'weld.th.use': 'Where we use it',
+      'weld.tig': 'TIG<span>tungsten electrode, shielding gas</span>',
+      'weld.tig.mat': 'Stainless, carbon steel',
+      'weld.tig.use': 'Piping, flanges, root passes, thin-walled parts',
+      'weld.orb': 'Orbital TIG<span>automated tube welding</span>',
+      'weld.orb.mat': 'Stainless',
+      'weld.orb.use': 'Hygienic piping for food and pharma',
+      'weld.mag': 'MAG<span>solid and flux-cored wire</span>',
+      'weld.mag.mat': 'Carbon steel',
+      'weld.mag.use': 'Steel structures, thick-walled parts, fill passes',
+      'weld.mma': 'Stick electrode<span>manual metal arc</span>',
+      'weld.mma.mat': 'Carbon steel',
+      'weld.mma.use': 'Site assembly, repairs, outdoor and work at height',
+      'weld.note': 'Welder certificates are provided with every offer.',
+      'ph.1': 'TIG, stainless, fillet weld',
+      'ph.2': 'Orbital pipe welding',
+      'ph.3': 'TIG, carbon steel, flange',
+      'ph.4': 'Stainless piping',
+      'ph.5': 'Root pass at a flange',
+      'ph.6': 'MAG, multi-pass weld',
+      'ph.7': 'TIG, stainless tube',
+      'ph.8': 'Vertical weld on piping',
       'nav.contact': 'Contact',
       'hero.subtitle': 'Industrial Subcontractor · Europe',
       'hero.h1': 'Professionalism&nbsp;•&nbsp;Trust',
@@ -840,8 +959,6 @@
       'services.weld.text': 'Performed by qualified welders using various methods including orbital welding. All work is done according to EN and ISO standards — with documented qualifications.',
       'services.assembly.title': 'Assembly work',
       'services.assembly.text': 'Complete assembly of industrial equipment, steel structures and technological units. We work precisely according to project documentation and pay attention to every detail — from preparation to final commissioning.',
-      'projects.heading': 'Projects we have been part of',
-      'projects.sub': 'Over the years, our teams have been involved in industrial projects carried out for established companies across Europe. Below are selected examples.',
       'refs.heading': 'References',
       'footer.tagline': 'Projekt Abroad s.r.o. — a reliable partner for industrial subcontracting across Europe since 2010.',
       'footer.nav.heading': 'Navigation',
@@ -859,7 +976,35 @@
     },
     de: {
       'nav.about': 'Über uns',
-      'nav.refs': 'Referenzen',
+      'nav.refs': 'Unsere Arbeit',
+      'nav.weld': 'Schweißen',
+      'weld.heading': 'Schweißverfahren, die wir beherrschen',
+      'weld.sub': 'Unsere Schweißer haben gültige Prüfungen nach EN ISO 9606-1. Wir schweißen Schwarzstahl und Edelstahl, in der Werkstatt und auf der Baustelle.',
+      'weld.th.method': 'Verfahren',
+      'weld.th.iso': 'ISO 4063',
+      'weld.th.mat': 'Werkstoff',
+      'weld.th.use': 'Einsatz',
+      'weld.tig': 'WIG<span>Wolframelektrode unter Schutzgas</span>',
+      'weld.tig.mat': 'Edelstahl, Schwarzstahl',
+      'weld.tig.use': 'Rohrleitungen, Flansche, Wurzellagen, dünnwandige Teile',
+      'weld.orb': 'Orbital-WIG<span>automatisches Rohrschweißen</span>',
+      'weld.orb.mat': 'Edelstahl',
+      'weld.orb.use': 'Hygienische Rohrleitungen für Lebensmittel und Pharma',
+      'weld.mag': 'MAG<span>Massiv- und Fülldraht</span>',
+      'weld.mag.mat': 'Schwarzstahl',
+      'weld.mag.use': 'Stahlbau, dickwandige Teile, Fülllagen',
+      'weld.mma': 'Stabelektrode<span>Lichtbogenhandschweißen</span>',
+      'weld.mma.mat': 'Schwarzstahl',
+      'weld.mma.use': 'Montage auf der Baustelle, Reparaturen, Arbeiten im Freien und in der Höhe',
+      'weld.note': 'Schweißerzertifikate legen wir jedem Angebot bei.',
+      'ph.1': 'WIG, Edelstahl, Kehlnaht',
+      'ph.2': 'Orbitalschweißen von Rohren',
+      'ph.3': 'WIG, Schwarzstahl, Flansch',
+      'ph.4': 'Edelstahl-Rohrleitung',
+      'ph.5': 'Wurzellage am Flansch',
+      'ph.6': 'MAG, Mehrlagennaht',
+      'ph.7': 'WIG, Edelstahlrohr',
+      'ph.8': 'Senkrechte Naht an der Rohrleitung',
       'nav.contact': 'Kontakt',
       'hero.subtitle': 'Industrieller Subunternehmer · Europa',
       'hero.h1': 'Professionalität&nbsp;•&nbsp;Vertrauen',
@@ -892,8 +1037,6 @@
       'services.weld.text': 'Durchgeführt von qualifizierten Schweißern mit verschiedenen Methoden einschließlich Orbitalschweißen. Alles nach EN- und ISO-Normen — mit nachgewiesener Qualifikation.',
       'services.assembly.title': 'Montagearbeiten',
       'services.assembly.text': 'Komplette Montage von Industrieanlagen, Stahlkonstruktionen und technologischen Einheiten. Wir arbeiten präzise nach Projektdokumentation und achten auf jedes Detail — von der Vorbereitung bis zur Inbetriebnahme.',
-      'projects.heading': 'Projekte, an denen wir beteiligt waren',
-      'projects.sub': 'Im Laufe der Jahre waren unsere Teams an Industrieprojekten beteiligt, die für namhafte Unternehmen in ganz Europa durchgeführt wurden. Nachfolgend eine Auswahl davon.',
       'refs.heading': 'Referenzen',
       'footer.tagline': 'Projekt Abroad s.r.o. — zuverlässiger Partner für industrielle Subunternehmen in ganz Europa seit 2010.',
       'footer.nav.heading': 'Navigation',
